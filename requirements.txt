@@ -1,0 +1,12 @@
+# Core GUI dependency
+customtkinter>=5.2.0
+
+# Optional but recommended for SMILES validation, desalting, 3D pre-flight checks & 2D previews
+rdkit>=2023.9.0
+Pillow>=10.0.0
+
+# Boltz-2 itself is typically installed in a dedicated Python 3.11 environment:
+#   conda create -n boltz2 python=3.11 -y
+#   conda activate boltz2
+#   pip install boltz
+# or invoked via uvx / WSL / remote HPC using the exported run_batch.sh script.

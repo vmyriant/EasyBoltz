@@ -1,0 +1,5 @@
+# Example SMILES ligand list (tab-separated: SMILES<TAB>NAME)
+CC(=O)Oc1ccccc1C(=O)O	aspirin
+CC(C)Cc1ccc(C(C)C(=O)O)cc1	ibuprofen
+Cn1cnc2c1c(=O)n(C)c(=O)n2C	caffeine
+Cc1ccc(NC(=O)c2ccc(CN3CCN(C)CC3)cc2)cc1Nc1nccc(-c2cccnc2)n1.CS(=O)(=O)O	imatinib_mesylate

@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "easyboltz"
+version = "1.0.0"
+description = "Desktop GUI for preparing, running, monitoring, and analyzing batch Boltz-2 protein-ligand co-folding and binding affinity predictions."
+readme = "README.md"
+license = { file = "LICENSE" }
+authors = [{ name = "Vassilios Myrianthopoulos" }]
+requires-python = ">=3.10"
+keywords = [
+    "boltz",
+    "boltz-2",
+    "structural-biology",
+    "protein-ligand",
+    "drug-discovery",
+    "gui",
+    "bioinformatics",
+]
+dependencies = [
+    "customtkinter>=5.2.0",
+]
+
+[project.optional-dependencies]
+chemistry = [
+    "rdkit>=2023.9.0",
+    "Pillow>=10.0.0",
+]
+
+[project.scripts]
+easyboltz = "easyboltz.cli:main"
+
+[project.gui-scripts]
+easyboltz-gui = "easyboltz.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["easyboltz*"]
