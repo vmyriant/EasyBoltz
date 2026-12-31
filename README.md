@@ -2,6 +2,8 @@
 
 A lightweight desktop GUI for preparing, running, monitoring, and analyzing **batch Boltz-2** protein–ligand co-folding and binding affinity predictions from lists of **FASTA proteins** and **SMILES ligands**.
 
+EasyBoltz is available both as a **Python command-line script** (`.py`) and as a **standalone Windows executable** ([download the latest `.exe` here](https://github.com/vmyriant/EasyBoltz/releases/latest)).
+
 ## Features
 
 - **Flexible Input Parsing**:
