@@ -8,6 +8,7 @@ import math
 from pathlib import Path
 import tempfile
 import unittest
+from unittest.mock import patch
 
 from easyboltz import (
     BoltzConfig,
@@ -73,7 +74,7 @@ class TestSmilesParser(unittest.TestCase):
 CC(=O)Oc1ccccc1C(=O)O\taspirin
 Cn1cnc2c1c(=O)n(C)c(=O)n2C caffeine
 CC(=O)[O-].[Na+] acetate_salt
-NOT_A_SMILES bad_mol
+C(C bad_mol
 """
         recs = parse_smiles_text(text, desalt=True, canonicalize=True)
         self.assertEqual(len(recs), 4)
@@ -87,6 +88,20 @@ NOT_A_SMILES bad_mol
         self.assertNotIn(".", recs[2].smiles)
 
         self.assertFalse(recs[3].valid)
+
+    def test_basic_validation_without_rdkit(self) -> None:
+        with patch("easyboltz.parsers.RDKIT_AVAILABLE", False):
+            recs = parse_smiles_text("CC(=O)[O-] acetate\nC(C bad_mol\n")
+
+        self.assertTrue(recs[0].valid)
+        self.assertFalse(recs[1].valid)
+        self.assertEqual(recs[1].warning, "Unbalanced parentheses")
+
+    @unittest.skipUnless(RDKIT_AVAILABLE, "RDKit not installed")
+    def test_rdkit_rejects_invalid_smiles(self) -> None:
+        recs = parse_smiles_text("NOT_A_SMILES bad_mol\n")
+        self.assertFalse(recs[0].valid)
+        self.assertEqual(recs[0].warning, "Invalid SMILES")
 
     def test_csv_with_swapped_headers_and_bare_smiles(self) -> None:
         csv_text = "compound_id,canonical_smiles\nmolA,CCO\nmolB,c1ccccc1\n"
