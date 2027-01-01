@@ -4,6 +4,10 @@ A lightweight desktop GUI for preparing, running, monitoring, and analyzing **ba
 
 EasyBoltz is available both as a **Python script** (`.py`) and as a **standalone Windows executable** ([download the latest `.exe` here](https://github.com/vmyriant/EasyBoltz/releases/latest)).
 
+<p align="center">
+  <img src="./assets/icon.jpg" alt="Project banner" width="600" />
+</p>
+
 ## Features
 
 - **Flexible Input Parsing**:
